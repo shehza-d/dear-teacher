@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>A Letter for My Teacher</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<main>
+			<section id="cover">
+				<div class="ornament" aria-hidden="true">♥</div>
+				<h1>Dear <em dir="auto">Teacher</em>,</h1>
+				<p class="intro">A little thank you, just for you.</p>
+				<button
+					class="art"
+					aria-label="Open your letter"
+					aria-controls="note"
+				>
+					<img
+						alt="A flower-filled envelope sealed with a red wax heart"
+						width="1536"
+						height="1024"
+						src="envelope.jpg"
+					/>
+				</button>
+				<button id="read" class="cta" aria-controls="note">
+					<svg
+						width="21"
+						height="21"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<rect x="2" y="5" width="20" height="14" rx="2.5" />
+						<path d="m3 7 9 6 9-6" />
+					</svg>
+					Open your letter
+				</button>
+			</section>
+			<section id="note" hidden>
+				<article>
+					<div class="ornament" aria-hidden="true">♥</div>
+					<h2 tabindex="-1">Dear <em dir="auto">Teacher</em>,</h2>
+					<p>
+						It takes a little courage to raise your hand and say, “I
+						still don’t understand.” Thank you for making that
+						easier.
+					</p>
+					<p>
+						Every time you found another way to explain something,
+						you taught me that getting stuck was part of learning. I
+						think of that whenever I’m tempted to give up too soon.
+					</p>
+					<p>
+						I hope you know how much your patience has meant to me.
+						I’m so glad I got to be your student.
+					</p>
+					<div class="urdu" lang="ur" dir="rtl">
+						<div class="ornament" aria-hidden="true">♥</div>
+						<p>
+							آپ کی محبت، محنت اور رہنمائی نے ہمیں صرف علم ہی نہیں
+							دیا بلکہ زندگی میں آگے بڑھنے کا حوصلہ بھی دیا۔ آپ کی
+							<strong>دعائیں</strong> اور سکھائی ہوئی
+							<strong>باتیں</strong> ہمیشہ ہمارے ساتھ رہیں گی۔
+						</p>
+						<p>
+							اللّٰه تعالیٰ آپ کو صحت، خوشی اور بے شمار برکتیں عطا
+							فرمائے۔ اور آپ کی تدریس و محنت کو آپ کے لیے صدقۂ
+							جاریہ بنائے۔ آمین
+						</p>
+						<p class="thanks">
+							<strong>دل کی گہرائیوں سے شکریہ!</strong> 🌸<br />
+							<strong>میرے لیے بھی دعا کیجیے گا۔</strong><br />
+							جزاکم اللہ خیراً ✨
+						</p>
+						<div class="poem">
+							<h3>اشعار</h3>
+							<p>
+								سنگ‌ بے قیمت تراشا اور جوہر کر دیا<br />
+								شمع علم و آگہی سے دل منور کر دیا
+							</p>
+							<p>
+								فکر و فن تہذیب و حکمت دی شعور و آگہی<br />
+								گم‌ شدان راہ کو گویا کہ رہبر کر دیا
+							</p>
+							<p>
+								چشم فیض اور دست وہ پارس صفت جب چھو گئے<br />
+								مجھ کو مٹی سے اٹھایا اور فلک پر کر دیا
+							</p>
+							<p>
+								دے جزا اللّٰه تو اس باغبان علم کو<br />
+								جس نے غنچوں کو کھلایا اور گل تر کر دی
+							</p>
+							<p>
+								خاکۂ تصویر تھا میں خالی از رنگ حیات<br />
+								یوں سجایا آپ نے مجھ کو کہ قیصرؔ کر دیا
+							</p>
+						</div>
+					</div>
+					<p>
+						<em
+							>With gratitude,<br />Your student, Shehzad
+							Iqbal</em
+						>
+					</p>
+				</article>
+				<button class="back" aria-controls="cover">Close letter</button>
+			</section>
+		</main>
+		<script>
+			const words = (new URLSearchParams(location.search).get("q") || "")
+				.trim()
+				.split(/\s+/);
+			const greeting = words.slice(0, 4).join(" ") || "Teacher";
+			document
+				.querySelectorAll("em[dir]")
+				.forEach((el) => (el.textContent = greeting));
+			const cover = document.querySelector("#cover"),
+				note = document.querySelector("#note");
+			function showLetter(open) {
+				cover.hidden = open;
+				note.hidden = !open;
+				document
+					.querySelector(open ? "h2" : "#read")
+					.focus({ preventScroll: true });
+				window.scrollTo(0, 0);
+			}
+			cover
+				.querySelectorAll("button")
+				.forEach((btn) => (btn.onclick = () => showLetter(true)));
+			document.querySelector(".back").onclick = () => showLetter(false);
+			document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape" && !note.hidden) showLetter(false);
+			});
+		</script>
+	</body>
+</html>

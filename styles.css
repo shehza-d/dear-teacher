@@ -1,0 +1,229 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap");
+
+* {
+	box-sizing: border-box;
+}
+html {
+	font-size: clamp(106.25%, 100% + 0.25vw, 118.75%);
+}
+body {
+	margin: 0;
+	line-height: 1.5;
+	color: #502729;
+	background: radial-gradient(
+		ellipse at center,
+		#fffdf7 22%,
+		#fff6ec 75%,
+		#ffeadf
+	);
+	font-family: Georgia, "Times New Roman", serif;
+}
+body:after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.08;
+	background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+main {
+	display: grid;
+	place-items: center;
+	min-height: 100svh;
+	padding: 36px 16px;
+	text-align: center;
+}
+section {
+	width: 100%;
+	animation: rise 0.65s ease-out;
+}
+[hidden] {
+	display: none !important;
+}
+button {
+	font: inherit;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 0;
+	color: inherit;
+}
+button:focus-visible {
+	outline: 3px solid #a64635;
+	outline-offset: 6px;
+}
+.ornament {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	color: #b73d37;
+	font-size: 21px;
+	line-height: 1;
+}
+.ornament:before,
+.ornament:after {
+	content: "";
+	width: 65px;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, #c39356);
+}
+.ornament:after {
+	transform: rotate(180deg);
+}
+h1,
+h2 {
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: -0.045em;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+	margin: 15px auto 10px;
+	font-size: clamp(2.75rem, min(9vw, 11svh), 6.6rem);
+}
+em {
+	color: #a32e32;
+}
+p {
+	margin: 0;
+}
+.intro {
+	color: #78504a;
+	font-size: clamp(1.125rem, 2.25vw, 1.45rem);
+	font-style: italic;
+}
+.art {
+	display: block;
+	width: min(94%, 59svh, 550px);
+	margin: clamp(22px, 4svh, 45px) auto;
+	mix-blend-mode: multiply;
+	transition: transform 0.45s;
+}
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.art:hover {
+	transform: translateY(-5px) rotate(2deg);
+}
+.cta {
+	display: inline-flex;
+	justify-content: center;
+	gap: 11px;
+	align-items: center;
+	border-radius: 99px;
+	padding: 17px 32px;
+	color: #fffaf4;
+	background: #a82f34;
+	box-shadow:
+		0 2px 4px #681b201a,
+		0 7px 16px #92261e30,
+		inset 0 1px #ffffff30;
+	font:
+		500 1rem/1.4 system-ui,
+		sans-serif;
+	transition: 0.25s;
+}
+.cta:hover {
+	background: #91252b;
+	transform: translateY(-2px);
+}
+article {
+	max-width: 40rem;
+	border-radius: 4px;
+	margin: auto;
+	padding: clamp(26px, 5vw, 56px);
+	background: #fffdf8;
+	border: 1px solid #ebd6b9;
+	outline: 1px solid #eddbc2;
+	outline-offset: -9px;
+	box-shadow:
+		0 3px 8px #74371910,
+		0 14px 40px #7437191c;
+	text-align: left;
+}
+h2:focus {
+	outline: none;
+}
+h2 {
+	font-size: clamp(2rem, 6.4vw, 3rem);
+	margin: 20px 0;
+}
+article p {
+	font-size: clamp(1.075rem, 2.3vw, 1.25rem);
+	line-height: 1.65;
+	margin-top: 1em;
+}
+.back {
+	margin-top: 24px;
+	color: #983032;
+	text-decoration: underline;
+	text-underline-offset: 5px;
+	font-size: 1.1rem;
+}
+@media (max-width: 600px) {
+	h1 {
+		font-size: clamp(2.55rem, 11.6vw, 4rem);
+	}
+	.art {
+		width: min(100%, 52svh);
+		margin: 40px auto;
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+.urdu {
+	font-family:
+		"Noto Nastaliq Urdu", "Noto Naskh Arabic", "Geeza Pro",
+		serif;
+	text-align: right;
+	margin: 2rem 0;
+	overflow-wrap: anywhere;
+}
+.urdu p {
+	font-size: clamp(1.18rem, 3.2vw, 1.38rem);
+	line-height: 2.35;
+}
+.urdu strong,
+.poem h3 {
+	color: #a32e32;
+	font-weight: 700;
+}
+.urdu .thanks,
+.poem {
+	text-align: center;
+}
+.poem {
+	margin-top: 2rem;
+	padding: 1.5rem 0;
+	border-block: 1px solid #ebd6b9;
+}
+.poem h3 {
+	font-size: 1.55rem;
+	line-height: 2;
+	margin: 0;
+}
+.poem p {
+	font-size: clamp(1rem, 4.65vw, 1.25rem);
+	break-inside: avoid;
+	text-wrap: balance;
+}
+@media (max-width: 480px) {
+	article {
+		padding-inline: 20px;
+	}
+	main {
+		padding-inline: 10px;
+	}
+}
