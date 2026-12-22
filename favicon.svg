@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <title>Heart</title>
-  <linearGradient id="wax" x2="0" y2="1">
-    <stop stop-color="#ed4245"/>
-    <stop offset="1" stop-color="#a32130"/>
-  </linearGradient>
-  <path fill="url(#wax)" stroke="#fff3e9" stroke-width="1.3" d="M16 29C13 26.5 1 18.5 1 10.8 1 2.4 11 .2 16 7 21 .2 31 2.4 31 10.8 31 18.5 19 26.5 16 29Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>Heart</title><linearGradient id="wax" x2="0" y2="1"><stop stop-color="#ed4245"/><stop offset="1" stop-color="#a32130"/></linearGradient><path fill="url(#wax)" stroke="#fff3e9" stroke-width="1.3" d="M16 29C13 26.5 1 18.5 1 10.8 1 2.4 11 .2 16 7 21 .2 31 2.4 31 10.8 31 18.5 19 26.5 16 29Z"/></svg>
